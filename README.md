@@ -36,6 +36,11 @@ Every project below is scoped to one hard question, ships with its own test suit
 | [solstice](https://github.com/M-2000-0/solstice) | Python | Recurring schedules that skip or double-fire on DST boundaries |
 | [jitter](https://github.com/M-2000-0/jitter) | TypeScript | Tests that pass locally and fail under real network faults — seeded, replayable fault injection |
 
+## Other work
+
+- **[ZPX](https://github.com/M-2000-0/ZPX)** — a self-hosting language that collapses backend, frontend, data and config into one syntax. MIT, 248 tests across Python 3.10–3.12.
+- **[Osmiridium](https://github.com/M-2000-0/Osmiridium)** — Rust workspace for SPDZ-family secure multi-party computation. Source-available under BUSL-1.1, not an open-source license.
+
 ## How this is verified
 
 Each repository carries its own suite (111 tests across the ten) and a CI workflow that runs it on every push. The READMEs are explicit about scope: no claims of production use, benchmarks, or capabilities outside what the code and tests show.
