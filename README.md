@@ -1,48 +1,46 @@
 # Patricio Zambrano
 
-I build small, complete pieces of infrastructure — storage, protocols, time, authorization — where the interesting part is the failure mode, and where correctness can be proven rather than demoed.
+I build small systems where the failure mode is the point: storage, protocols, time, authorization. Each repository below isolates one way software breaks and ships the test that proves it doesn't.
 
-Every project below is scoped to one hard question, ships with its own test suite and CI, and states in the README what it does **not** do.
+Founder of [Voltify](https://voltifyagency.com). These are the engineering half of my work — complete implementations, written from the specification rather than assembled from libraries, so that the interesting decisions are visible in a few hundred lines.
 
-## Systems work
+## Start here
 
-### Durability and data
+**[keep](https://github.com/M-2000-0/keep)** — a crash-safe key-value store in ~300 lines of dependency-free Rust. The test cuts the write-ahead log at every byte offset and asserts that reopening returns exactly the acknowledged records. That test is the whole argument of this portfolio in miniature.
 
-| Project | Stack | The failure it prevents |
-|---|---|---|
-| [keep](https://github.com/M-2000-0/keep) | Rust | Torn writes and half-committed records after a crash — WAL with CRC framing, recovery, snapshots |
-| [sumer](https://github.com/M-2000-0/sumer) | TypeScript | Floating-point money drift — exact BigInt amounts in a double-entry ledger |
-| [batten](https://github.com/M-2000-0/batten) | Python | Migrations that lock tables or lose data in production — a linter for zero-downtime SQL |
+## Storage and data
 
-### Protocols and networks
+- **[keep](https://github.com/M-2000-0/keep)** · Rust, 6 tests — checksummed WAL, recovery to the longest valid prefix, snapshot compaction. Prevents torn and half-committed records after a crash.
+- **[sumer](https://github.com/M-2000-0/sumer)** · TypeScript, 12 tests — signed BigInt minor units and a double-entry ledger that refuses to post anything that doesn't sum to zero. Prevents the float drift that turns cents into audits.
+- **[batten](https://github.com/M-2000-0/batten)** · Python, 19 tests — a linter for zero-downtime PostgreSQL migrations, six rules, each with the expand/contract sequence that replaces the unsafe statement. Prevents the migration that locks a table on a Friday.
 
-| Project | Stack | The failure it prevents |
-|---|---|---|
-| [nomen](https://github.com/M-2000-0/nomen) | Rust | Hand-rolled DNS bugs — wire-format parser, resolver and TTL cache written from the RFC |
-| [ferry](https://github.com/M-2000-0/ferry) | TypeScript | Uploads that restart from zero, or corrupt themselves on retry — checksummed, idempotent chunk replay |
+## Protocols and networks
 
-### Correctness of shared state
+- **[nomen](https://github.com/M-2000-0/nomen)** · Rust, 8 tests — DNS query encoding and response parsing written against the wire format: backwards-only compression pointers, a jump cap, bounds checks on every read. Prevents hostile packets from hanging a parser.
+- **[ferry](https://github.com/M-2000-0/ferry)** · TypeScript, 5 tests — chunked uploads where the server's committed offset is the only truth and every chunk carries a checksum. Prevents resumes that duplicate bytes or restart from zero.
 
-| Project | Stack | The failure it prevents |
-|---|---|---|
-| [quire](https://github.com/M-2000-0/quire) | TypeScript | Concurrent edits silently overwriting each other — RGA sequence CRDT for plain text |
-| [vouch](https://github.com/M-2000-0/vouch) | Python | Authorization drift as apps grow — Zanzibar-style relationship-based access control |
-| [heddle](https://github.com/M-2000-0/heddle) | Rust | Unexplainable dependency conflicts — a resolver that reports the derivation chain, not a wall of text |
+## Correctness of shared state
 
-### Time and failure
+- **[quire](https://github.com/M-2000-0/quire)** · TypeScript, 10 tests — an RGA sequence CRDT for plain text. Convergence is structural (merge is a union of an id-keyed map), not something the fuzz test hopes for.
+- **[vouch](https://github.com/M-2000-0/vouch)** · Python, 22 tests — Zanzibar-style relationship authorization with rewrite rules as data, per-check memoization, and `expand()` that prints the proof path for a grant or a deny.
+- **[heddle](https://github.com/M-2000-0/heddle)** · Rust, 9 tests — a dependency resolver that explains failure as a derivation chain: which package, which requirement, which incompatible ranges. Prevents the unreadable conflict wall.
 
-| Project | Stack | The failure it prevents |
-|---|---|---|
-| [solstice](https://github.com/M-2000-0/solstice) | Python | Recurring schedules that skip or double-fire on DST boundaries |
-| [jitter](https://github.com/M-2000-0/jitter) | TypeScript | Tests that pass locally and fail under real network faults — seeded, replayable fault injection |
+## Time and failure
 
-## Other work
-
-- **[ZPX](https://github.com/M-2000-0/ZPX)** — a self-hosting language that collapses backend, frontend, data and config into one syntax. MIT, 248 tests across Python 3.10–3.12.
-- **[Osmiridium](https://github.com/M-2000-0/Osmiridium)** — Rust workspace for SPDZ-family secure multi-party computation. Source-available under BUSL-1.1, not an open-source license.
+- **[solstice](https://github.com/M-2000-0/solstice)** · Python, 13 tests — recurring schedules anchored on wall time, with DST gaps and overlaps detected by round-tripping both folds rather than comparing offsets. Prevents the meeting that fires twice in November.
+- **[jitter](https://github.com/M-2000-0/jitter)** · TypeScript, 7 tests — a proxy that injects latency, truncated bodies, resets and duplicate deliveries from a seeded scenario. Prevents retry logic that has only ever seen a healthy server.
 
 ## How this is verified
 
-Each repository carries its own suite (111 tests across the ten) and a CI workflow that runs it on every push. The READMEs are explicit about scope: no claims of production use, benchmarks, or capabilities outside what the code and tests show.
+111 tests across the ten repositories, run by GitHub Actions on every push; each README states its test count and links the run history. Two rules I keep: no dependency unless the dependency is the point, and no claim I cannot point to a test for.
 
-I'm the founder of Voltify, and these projects are what I build in the gaps — chosen so that being wrong is cheap to detect and impossible to hide.
+That includes the awkward parts. nomen's suite compiles locally but cannot execute here — Windows Smart App Control refuses to run unsigned test binaries — so it runs only in CI, and the README says so. heddle uses plain backtracking rather than clause learning, and the README says that too.
+
+## Other work
+
+- **[ZPX](https://github.com/M-2000-0/ZPX)** — a self-hosting language that collapses backend, frontend, data and config into one syntax. MIT, 248 tests on Python 3.10–3.12.
+- **[Osmiridium](https://github.com/M-2000-0/Osmiridium)** — a Rust workspace for SPDZ-family secure multi-party computation: authenticated secret sharing, a coordinator, and a REST API. Source-available under BUSL-1.1, not an open-source license.
+
+## Elsewhere
+
+[voltifyagency.com](https://voltifyagency.com) · [LinkedIn](https://linkedin.com/in/patricio-zambrano-4a622a2b0) · [Book a call](https://cal.com/patricioz/30min)
