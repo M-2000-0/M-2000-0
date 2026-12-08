@@ -4,20 +4,22 @@ I build small systems where the failure mode is the point: storage, protocols, t
 
 Founder of [Voltify](https://voltifyagency.com). These are the engineering half of my work — complete implementations, written from the specification rather than assembled from libraries, so that the interesting decisions are visible in a few hundred lines.
 
+The portfolio as a single page: **[m-2000-0.github.io](https://m-2000-0.github.io/)**.
+
 ## Start here
 
-**[keep](https://github.com/M-2000-0/keep)** — a crash-safe key-value store in ~300 lines of dependency-free Rust. The test cuts the write-ahead log at every byte offset and asserts that reopening returns exactly the acknowledged records. That test is the whole argument of this portfolio in miniature.
+**[cairn](https://github.com/M-2000-0/cairn)** — a crash-safe key-value store in ~300 lines of dependency-free Rust. The test cuts the write-ahead log at every byte offset and asserts that reopening returns exactly the acknowledged records. That test is the whole argument of this portfolio in miniature.
 
 ## Storage and data
 
-- **[keep](https://github.com/M-2000-0/keep)** · Rust, 6 tests — checksummed WAL, recovery to the longest valid prefix, snapshot compaction. Prevents torn and half-committed records after a crash.
-- **[sumer](https://github.com/M-2000-0/sumer)** · TypeScript, 12 tests — signed BigInt minor units and a double-entry ledger that refuses to post anything that doesn't sum to zero. Prevents the float drift that turns cents into audits.
+- **[cairn](https://github.com/M-2000-0/cairn)** · Rust, 6 tests — checksummed WAL, recovery to the longest valid prefix, snapshot compaction. Prevents torn and half-committed records after a crash.
+- **[scrip](https://github.com/M-2000-0/scrip)** · TypeScript, 12 tests — signed BigInt minor units and a double-entry ledger that refuses to post anything that doesn't sum to zero. Prevents the float drift that turns cents into audits.
 - **[batten](https://github.com/M-2000-0/batten)** · Python, 19 tests — a linter for zero-downtime PostgreSQL migrations, six rules, each with the expand/contract sequence that replaces the unsafe statement. Prevents the migration that locks a table on a Friday.
 
 ## Protocols and networks
 
 - **[nomen](https://github.com/M-2000-0/nomen)** · Rust, 8 tests — DNS query encoding and response parsing written against the wire format: backwards-only compression pointers, a jump cap, bounds checks on every read. Prevents hostile packets from hanging a parser.
-- **[ferry](https://github.com/M-2000-0/ferry)** · TypeScript, 5 tests — chunked uploads where the server's committed offset is the only truth and every chunk carries a checksum. Prevents resumes that duplicate bytes or restart from zero.
+- **[lighter](https://github.com/M-2000-0/lighter)** · TypeScript, 5 tests — chunked uploads where the server's committed offset is the only truth and every chunk carries a checksum. Prevents resumes that duplicate bytes or restart from zero.
 
 ## Correctness of shared state
 
