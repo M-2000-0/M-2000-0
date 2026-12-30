@@ -10,38 +10,46 @@ The portfolio as a single page: **[m-2000-0.github.io](https://m-2000-0.github.i
 
 **[cairn](https://github.com/M-2000-0/cairn)** — a crash-safe key-value store in ~300 lines of dependency-free Rust. The test cuts the write-ahead log at every byte offset and asserts that reopening returns exactly the acknowledged records. That test is the whole argument of this portfolio in miniature.
 
-## Storage and data
+## The monograph (10 failure-mode systems)
 
-- **[cairn](https://github.com/M-2000-0/cairn)** · Rust, 6 tests — checksummed WAL, recovery to the longest valid prefix, snapshot compaction. Prevents torn and half-committed records after a crash.
-- **[scrip](https://github.com/M-2000-0/scrip)** · TypeScript, 12 tests — signed BigInt minor units and a double-entry ledger that refuses to post anything that doesn't sum to zero. Prevents the float drift that turns cents into audits.
-- **[batten](https://github.com/M-2000-0/batten)** · Python, 19 tests — a linter for zero-downtime PostgreSQL migrations, six rules, each with the expand/contract sequence that replaces the unsafe statement. Prevents the migration that locks a table on a Friday.
+This is the curated set: small, spec-first, dependency-light implementations with machine-checkable claims. Each repo states what it guarantees, what it assumes, and what it does not try to solve.
 
-## Protocols and networks
+### Storage and data
+
+- **[cairn](https://github.com/M-2000-0/cairn)** · Rust, 8 tests — checksummed WAL, recovery to the longest valid prefix, snapshot compaction. Prevents torn and half-committed records after a crash.
+- **[scrip](https://github.com/M-2000-0/scrip)** · TypeScript, 24 tests — signed BigInt minor units and a double-entry ledger that refuses to post anything that doesn't sum to zero. Prevents the float drift that turns cents into audits.
+- **[batten](https://github.com/M-2000-0/batten)** · Python, 30 tests — a linter for zero-downtime PostgreSQL migrations, six rules, each with the expand/contract sequence that replaces the unsafe statement. Prevents the migration that locks a table on a Friday.
+
+### Protocols and networks
 
 - **[nomen](https://github.com/M-2000-0/nomen)** · Rust, 8 tests — DNS query encoding and response parsing written against the wire format: backwards-only compression pointers, a jump cap, bounds checks on every read. Prevents hostile packets from hanging a parser.
 - **[lighter](https://github.com/M-2000-0/lighter)** · TypeScript, 5 tests — chunked uploads where the server's committed offset is the only truth and every chunk carries a checksum. Prevents resumes that duplicate bytes or restart from zero.
 
-## Correctness of shared state
+### Correctness of shared state
 
 - **[quire](https://github.com/M-2000-0/quire)** · TypeScript, 10 tests — an RGA sequence CRDT for plain text. Convergence is structural (merge is a union of an id-keyed map), not something the fuzz test hopes for.
 - **[vouch](https://github.com/M-2000-0/vouch)** · Python, 22 tests — Zanzibar-style relationship authorization with rewrite rules as data, per-check memoization, and `expand()` that prints the proof path for a grant or a deny.
 - **[heddle](https://github.com/M-2000-0/heddle)** · Rust, 9 tests — a dependency resolver that explains failure as a derivation chain: which package, which requirement, which incompatible ranges. Prevents the unreadable conflict wall.
 
-## Time and failure
+### Time and failure
 
 - **[solstice](https://github.com/M-2000-0/solstice)** · Python, 13 tests — recurring schedules anchored on wall time, with DST gaps and overlaps detected by round-tripping both folds rather than comparing offsets. Prevents the meeting that fires twice in November.
 - **[jitter](https://github.com/M-2000-0/jitter)** · TypeScript, 7 tests — a proxy that injects latency, truncated bodies, resets and duplicate deliveries from a seeded scenario. Prevents retry logic that has only ever seen a healthy server.
 
 ## How this is verified
 
-111 tests across the ten repositories, run by GitHub Actions on every push; each README states its test count and links the run history. Two rules I keep: no dependency unless the dependency is the point, and no claim I cannot point to a test for.
+Tests across the ten repositories run by GitHub Actions on every push; each README states its test count and links the run history. Two rules I keep: no dependency unless the dependency is the point, and no claim I cannot point to a test for.
 
 That includes the awkward parts. nomen's suite compiles locally but cannot execute here — Windows Smart App Control refuses to run unsigned test binaries — so it runs only in CI, and the README says so. heddle uses plain backtracking rather than clause learning, and the README says that too.
 
-## Other work
+Proof artifacts (CI runs, test sources, and per-repo specs) are linked from each repo README and from the [portfolio page](https://m-2000-0.github.io/).
+
+## Experiments (separate from the monograph)
+
+These are exploratory/product projects with different scope and maintenance expectations than the 10-repo monograph above:
 
 - **[ZPX](https://github.com/M-2000-0/ZPX)** — a self-hosting language that collapses backend, frontend, data and config into one syntax. MIT, 248 tests on Python 3.10–3.12.
-- **[Osmiridium](https://github.com/M-2000-0/Osmiridium)** — a Rust workspace for SPDZ-family secure multi-party computation: authenticated secret sharing, a coordinator, and a REST API. Source-available under BUSL-1.1, not an open-source license.
+- **[ZPX-STUDIO](https://github.com/M-2000-0/ZPX-STUDIO)**, **[ZPX-physics](https://github.com/M-2000-0/ZPX-physics)**, **[Palladium](https://github.com/M-2000-0/Palladium)** — ZPX-adjacent experiments/prototypes.
 
 ## Elsewhere
 
