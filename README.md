@@ -35,6 +35,8 @@ Small, spec-first, dependency-light implementations with machine-checkable claim
 
 Tests across the ten repositories run by GitHub Actions on every push; each README states its test count and links the run history. The counts are intentionally compact because each test targets a concrete failure mode rather than padding coverage with trivial assertions — a single test in `cairn` sweeps every byte offset of a WAL.
 
+Verification style is matched to the failure mode: byte-offset truncation/reopen sweeps (`cairn`), seeded deterministic fuzz/replay (`quire`, `nomen`, `jitter`), golden corpora (`batten`), and deterministic concurrency/ordering/boundary cases (`scrip`, `lighter`, `vouch`, `heddle`, `solstice`).
+
 Two rules I keep: no dependency unless the dependency is the point, and no claim I cannot point to a test for. That includes the awkward parts:
 - `nomen`'s suite compiles locally but cannot execute on my machine — Windows Smart App Control refuses to run unsigned test binaries — so it runs only in CI, and the README says so.
 - `heddle` uses plain backtracking rather than clause learning, and the README says that too.
@@ -44,8 +46,8 @@ Proof artifacts (CI runs, test sources, and per-repo specs) are linked from each
 ## Larger experiments
 
 Separate from the monograph (different scope and maintenance expectations):
-- **[ZPX](https://github.com/M-2000-0/ZPX)** — a self-hosting language that collapses backend, frontend, data, and config into one syntax. MIT, 212+ test markers (alpha; see repo CI/tests for exact scope).
-- **[ZPX-STUDIO](https://github.com/M-2000-0/ZPX-STUDIO)**, **[ZPX-physics](https://github.com/M-2000-0/ZPX-physics)**, **[Palladium](https://github.com/M-2000-0/Palladium)** — ZPX-adjacent / tooling experiments and prototypes.
+- **[ZPX](https://github.com/M-2000-0/ZPX)** — a self-hosting language that collapses backend, frontend, data, and config into one syntax. MIT, 212+ test markers (alpha; see repo CI/tests for exact scope). Tradeoff: broader surface area means more drift risk between docs, runtime, and tooling than the monograph repos.
+- **[ZPX-STUDIO](https://github.com/M-2000-0/ZPX-STUDIO)**, **[ZPX-physics](https://github.com/M-2000-0/ZPX-physics)**, **[Palladium](https://github.com/M-2000-0/Palladium)** — ZPX-adjacent/tooling experiments and prototypes. Unproven/early: expect rough edges, incomplete packaging, and claims that should be read as exploratory until backed by CI/tests.
 
 ---
 
